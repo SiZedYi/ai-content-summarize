@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Content Summarizer Logs</title>
+    <link rel="stylesheet" href="styles/logs.css">
+  </head>
+  <body>
+    <main class="logs-shell">
+      <header>
+        <div>
+          <h1>Request Logs</h1>
+          <p>Stored locally in this browser. API keys and PDF base64 are not logged.</p>
+        </div>
+        <div class="actions">
+          <button id="refreshLogs" type="button">Refresh</button>
+          <button id="copyLogs" type="button">Copy</button>
+          <button id="clearLogs" type="button">Clear</button>
+        </div>
+      </header>
+
+      <section id="summary" class="summary"></section>
+      <pre id="logOutput">Loading logs...</pre>
+    </main>
+    <script src="scripts/logs.js"></script>
+  </body>
+</html>

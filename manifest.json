@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Content Summarizer",
+  "version": "1.0.0",
+  "description": "AI-powered Gemini API summarizer for webpages, PDFs, research, and YouTube transcripts.",
+  "permissions": [
+    "activeTab",
+    "offscreen",
+    "scripting",
+    "storage",
+    "tabs",
+    "unlimitedStorage"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "action": {
+    "default_title": "Summarize with Gemini",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "options_page": "options.html"
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Content Summarizer</title>
+    <link rel="stylesheet" href="styles/popup.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div class="brand-mark" aria-hidden="true">AI</div>
+        <div>
+          <h1>Content Summarizer</h1>
+          <p id="pageContext">Current tab</p>
+        </div>
+        <button id="openOptions" class="icon-button" type="button" aria-label="Open settings" title="Settings">
+          <span aria-hidden="true">...</span>
+        </button>
+      </header>
+
+      <section id="apiPanel" class="settings-panel hidden" aria-label="Gemini settings">
+        <label for="apiKey">Gemini API key</label>
+        <div class="key-row">
+          <input id="apiKey" type="password" autocomplete="off" placeholder="AIza...">
+          <button id="saveKey" class="secondary-button" type="button">Save</button>
+        </div>
+      </section>
+
+      <section class="control-panel" aria-label="Summary controls">
+        <div class="segmented" role="radiogroup" aria-label="Summary length">
+          <label>
+            <input type="radio" name="length" value="short" checked>
+            <span>Short</span>
+          </label>
+          <label>
+            <input type="radio" name="length" value="medium">
+            <span>Medium</span>
+          </label>
+          <label>
+            <input type="radio" name="length" value="deep">
+            <span>Deep dive</span>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label for="model">Model</label>
+          <select id="model">
+            <option value="gemini-3.1-flash-lite">Gemini 3.1 Flash-Lite - high volume</option>
+            <option value="gemini-2.0-flash-lite">Gemini 2.0 Flash-Lite - high volume</option>
+            <option value="gemini-2.0-flash">Gemini 2.0 Flash - high volume</option>
+            <option value="gemini-3.5-flash">Gemini 3.5 Flash - higher quality</option>
+            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite - budget</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash - balanced</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro - strongest, lower quota</option>
+          </select>
+        </div>
+
+        <div class="field-row">
+          <label for="summaryLanguage">Output language</label>
+          <select id="summaryLanguage">
+            <option value="vi">Vietnamese</option>
+            <option value="en">English</option>
+            <option value="zh">Chinese</option>
+          </select>
+        </div>
+
+        <button id="summarize" class="primary-button" type="button">
+          <span class="button-icon" aria-hidden="true">T</span>
+          Summarize
+        </button>
+      </section>
+
+      <section class="status-row" aria-live="polite">
+        <span id="statusDot" class="status-dot idle" aria-hidden="true"></span>
+        <span id="statusText">Ready</span>
+      </section>
+
+      <section class="result-panel" aria-label="Summary result">
+        <div id="emptyState" class="empty-state">
+          <strong>Open a page and run a TL;DR.</strong>
+          <span>Articles, blog posts, papers, PDFs, and YouTube transcripts are supported when readable text is available.</span>
+        </div>
+        <article id="result" class="summary-output hidden"></article>
+      </section>
+
+      <footer class="footer-actions">
+        <button id="toggleDebug" class="ghost-button" type="button">Debug</button>
+        <button id="openLogs" class="ghost-button" type="button">Logs</button>
+        <button id="copySummary" class="secondary-button" type="button" disabled>Copy</button>
+        <button id="clearSummary" class="ghost-button" type="button" disabled>Clear</button>
+      </footer>
+
+      <section id="debugPanel" class="debug-panel hidden" aria-label="Debug log">
+        <div class="debug-header">
+          <strong>Debug log</strong>
+          <button id="copyDebug" class="ghost-button" type="button">Copy</button>
+        </div>
+        <pre id="debugLog"></pre>
+      </section>
+    </main>
+    <script src="scripts/popup.js"></script>
+  </body>
+</html>
